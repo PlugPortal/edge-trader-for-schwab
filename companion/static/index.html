@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edge Trader for Schwab</title>
+<title>PlugPortal for Schwab</title>
 <link rel="icon" type="image/png" sizes="64x64" href="/icon.png?v=2">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <!-- Inter (text) and JetBrains Mono (numbers). Offline, the page falls back to Segoe UI / Consolas. -->
@@ -284,7 +284,7 @@
 </head>
 <body>
 <header>
-  <h1>Edge Trader <span style="font-weight:500;color:var(--muted)">for Schwab</span></h1>
+  <h1>PlugPortal <span style="font-weight:500;color:var(--muted)">for Schwab</span></h1>
   <span class="health" id="health" title="Connection: browser to companion server to Schwab">CONNECTING</span>
   <div class="fresh" id="fresh"></div>
   <span class="pill" id="status">starting</span>
@@ -637,7 +637,7 @@ function ruler(p) {
 // Flip to true to bring them back; the key map and the editor are kept.
 const HOTKEYS_ON = false;
 const kbd = a => HOTKEYS_ON && HK[a] ? ` <span class="kbd">${esc(hkName(HK[a]))}</span>` : "";
-// ---- trailing stop (Schwab holds it; Edge Trader only sends it on a click) ---------------------
+// ---- trailing stop (Schwab holds it; PlugPortal only sends it on a click) ---------------------
 const TRAIL_OPEN = {};                                        // symbol -> panel open
 const TRAIL = {};                                             // symbol -> {unit, value, basis} draft
 const trailDraft = sym => TRAIL[sym] || (TRAIL[sym] = {unit: "R", value: 1, basis: "MARK"});
@@ -1033,7 +1033,7 @@ function renderUpdate(st) {
   const u = st.update, b = $("update-banner");
   if (!u || UPDATE_HIDDEN === u.version || VIEW) { b.style.display = "none"; return; }
   b.style.display = "block";
-  b.innerHTML = `Edge Trader ${esc(u.version)} is available (you have ${esc(u.current)}). <a href="${esc(u.url)}" target="_blank" rel="noopener">Release notes and update steps</a>
+  b.innerHTML = `PlugPortal ${esc(u.version)} is available (you have ${esc(u.current)}). <a href="${esc(u.url)}" target="_blank" rel="noopener">Release notes and update steps</a>
     <button type="button" class="btn sm ghost" id="update-hide">Hide</button>`;
   $("update-hide").onclick = () => { UPDATE_HIDDEN = u.version; try { localStorage.setItem("updateHidden", u.version); } catch (e) {} b.style.display = "none"; };
 }
@@ -1056,7 +1056,7 @@ function render(st) {
   $("k-real").textContent = money(r.net);
   // Day P&L in the tab title, readable from any other tab. Realized net plus intraday open P&L.
   const day = r.net + (st.summary.open_pnl.intraday || 0) + (st.summary.open_pnl.mixed || 0);
-  document.title = `${money(day)} · Edge Trader${r.complete ? "" : " *"}`;
+  document.title = `${money(day)} · PlugPortal${r.complete ? "" : " *"}`;
   $("k-real").className = "v " + cls(r.net);
   const parts = [`stocks ${money(r.securities.net)}`, `futures ${money(r.futures.net)}`];
   const estN = r.securities.estimated_closes + r.futures.estimated_closes;
@@ -1086,9 +1086,9 @@ function render(st) {
   const p = selected(st);
   if (VIEW === "manage") {
     $("strip").innerHTML = renderStrip(st);
-    document.title = p ? `${p.symbol.split(" ")[0]} ${money(p.open_pnl)} · Manage` : "Manage · Edge Trader";
+    document.title = p ? `${p.symbol.split(" ")[0]} ${money(p.open_pnl)} · Manage` : "Manage · PlugPortal";
   }
-  if (VIEW === "entry") document.title = "Entry · Edge Trader";
+  if (VIEW === "entry") document.title = "Entry · PlugPortal";
   $("daylist").innerHTML = renderDayList(st);
   // Do not redraw the workbench while a price box has focus (it would eat the typing).
   const ae = document.activeElement?.classList;
@@ -1422,7 +1422,7 @@ function updateHealth() {
   el.title = why || "Browser, companion server and Schwab data are all current.";
   banner.style.display = state === "down" ? "block" : "none";
   banner.textContent = state === "down" ? why : "";
-  if (state === "down") { document.title = "DISCONNECTED · Edge Trader"; $("status").style.display = "none"; }
+  if (state === "down") { document.title = "DISCONNECTED · PlugPortal"; $("status").style.display = "none"; }
   // Order buttons only work when everything is live. (Every successful refresh re-renders the
   // buttons with their normal rules first, so they come back on by themselves.)
   if (state !== "live") {

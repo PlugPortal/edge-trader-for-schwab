@@ -28,8 +28,8 @@ from .view import private_view
 STATIC = Path(__file__).resolve().parent / "static"
 PORT = int(os.environ.get("COMPANION_PORT", "8770"))
 ORIGINS = {f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"}
-DEMO = os.environ.get("EDGE_TRADER_DEMO") == "1"     # synthetic data, no Schwab, no orders
-PRIVATE = os.environ.get("EDGE_TRADER_PRIVATE") == "1"   # hide carried positions and account value
+DEMO = os.environ.get("PLUGPORTAL_DEMO") == "1"     # synthetic data, no Schwab, no orders
+PRIVATE = os.environ.get("PLUGPORTAL_PRIVATE") == "1"   # hide carried positions and account value
 
 
 class DemoPoller:
@@ -73,7 +73,7 @@ async def lifespan(_app: FastAPI):
     poller.stop()
 
 
-app = FastAPI(title="Edge Trader for Schwab", lifespan=lifespan, docs_url=None, redoc_url=None)
+app = FastAPI(title="PlugPortal for Schwab", lifespan=lifespan, docs_url=None, redoc_url=None)
 HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 
 
@@ -356,7 +356,7 @@ def main() -> None:
         handlers = [logging.FileHandler(LOG, encoding="utf-8"), logging.StreamHandler(sys.stderr)]
     logging.basicConfig(level=logging.INFO, handlers=handlers,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    logging.getLogger("companion").info("Edge Trader %s starting (pid %s)%s", __version__, os.getpid(),
+    logging.getLogger("companion").info("PlugPortal %s starting (pid %s)%s", __version__, os.getpid(),
                                         " in DEMO mode" if DEMO else "")
     # One process, no reload: exactly one poller.
     uvicorn.run(app, host="127.0.0.1", port=PORT, workers=1, log_level="warning")

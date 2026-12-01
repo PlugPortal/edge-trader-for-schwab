@@ -6,7 +6,7 @@ selected position's workbench).
 
 Each window is the same dashboard page in a compact view (?view=entry / ?view=manage), shown in
 a native window (pywebview on Windows' Edge WebView2): no tabs, no address bar, and a pin button
-that keeps it on top. It talks only to the local Edge Trader server, so it adds no Schwab requests.
+that keeps it on top. It talks only to the local PlugPortal server, so it adds no Schwab requests.
 Size and position are remembered per window in data/floating.json.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ PORT = int(os.environ.get("COMPANION_PORT", "8770"))
 DATA = Path(__file__).resolve().parent.parent / "data"
 GEOM = DATA / "floating.json"
 DEFAULTS = {"entry": {"width": 380, "height": 700}, "manage": {"width": 560, "height": 560}}
-TITLES = {"entry": "Edge Trader · Entry", "manage": "Edge Trader · Manage"}
+TITLES = {"entry": "PlugPortal · Entry", "manage": "PlugPortal · Manage"}
 
 
 def _load() -> dict:

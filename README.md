@@ -1,9 +1,7 @@
-# Edge Trader for Schwab
+# PlugPortal for Schwab
 
-[![CI](https://github.com/simonro/edge-trader-for-schwab/actions/workflows/ci.yml/badge.svg)](https://github.com/simonro/edge-trader-for-schwab/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/simonro/edge-trader-for-schwab)](https://github.com/simonro/edge-trader-for-schwab/releases/latest)
+[![CI](https://github.com/PlugPortal/edge-trader-for-schwab/actions/workflows/ci.yml/badge.svg)](https://github.com/PlugPortal/edge-trader-for-schwab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Watch the walkthrough on YouTube](https://img.shields.io/badge/YouTube-Watch_the_walkthrough-FF0000?logo=youtube&logoColor=white)](https://youtu.be/41VQNmCN2r4)
 
 A local day-trading dashboard and one-click order ticket for a Charles Schwab account, built on the
 Schwab Trader API. It shows your open positions with live R, open and realized P&L and every working
@@ -17,27 +15,27 @@ target, take partials, cancel or close. It runs on your own computer, next to th
 - **Honest numbers.** P&L comes from your own fills, and anything incomplete is labeled as such, never shown as complete.
 - **Free and MIT licensed.** No paid tier.
 
-**[Quick start](#quick-start)** · **[Your Schwab app](#your-schwab-app)** · **[Releases](https://github.com/simonro/edge-trader-for-schwab/releases)** · **[Privacy](#privacy-and-your-data)**
+**[Quick start](#quick-start)** · **[Your Schwab app](#your-schwab-app)** · **[Privacy](#privacy-and-your-data)** · **[Credits](#credits)**
 
 **What this is not:** not financial advice, not a signal service, not affiliated with or endorsed by
 Charles Schwab. Every screenshot below is invented demo data, not anyone's real account.
 
 ![The dashboard: day trades on the left, the selected trade with its R ruler and actions in the middle, the New trade ticket on the right](docs/screenshot-dashboard.png)
 
-[![Watch on YouTube: This Free Tool Is a Game Changer for thinkorswim Day Traders](docs/video-thumbnail.jpg)](https://youtu.be/41VQNmCN2r4)
-
-**[Watch the walkthrough first](https://youtu.be/41VQNmCN2r4)** on the Tape to Edge YouTube channel: a full tour on a live account, from sizing the shares from your risk and sending the bracket to partials that rebuild your stop and target, then the setup and the limits.
+PlugPortal is based on [Edge Trader for Schwab](https://github.com/simonro/edge-trader-for-schwab) v1.1.0 by
+Tape to Edge (MIT licence). The original's [walkthrough video](https://youtu.be/41VQNmCN2r4) shows the same
+workflow: sizing the shares from your risk, sending the bracket, and partials that rebuild your stop and target.
 
 ## Built on Schwabdev
 
-Edge Trader connects to Schwab through **[Schwabdev](https://github.com/tylerebowers/Schwabdev)** by
+PlugPortal connects to Schwab through **[Schwabdev](https://github.com/tylerebowers/Schwabdev)** by
 **Tyler Bowers** (MIT licence), the Python client for the Schwab Trader API. Schwabdev handles the
-Schwab sign-in (OAuth), the token refresh and the API calls. Thank you, Tyler. If Edge Trader is useful
+Schwab sign-in (OAuth), the token refresh and the API calls. Thank you, Tyler. If PlugPortal is useful
 to you, consider starring Schwabdev too.
 
 ## Privacy and your data
 
-Edge Trader runs on your own computer and listens on `127.0.0.1` only (requests with any other host
+PlugPortal runs on your own computer and listens on `127.0.0.1` only (requests with any other host
 name are refused). It needs no account and sends no telemetry.
 
 ### What stays local
@@ -48,8 +46,8 @@ name are refused). It needs no account and sends no telemetry.
 ### What leaves your computer
 
 - **Schwab** (`api.schwabapi.com`): the Trader API calls that read your account and send the orders you click.
-- **GitHub** (`api.github.com`), once a day: a check for a newer Edge Trader release. It only shows a
-  notice; it never downloads or installs anything. Turn it off with `EDGE_TRADER_NO_UPDATE_CHECK=1` in `.env`.
+- **GitHub** (`api.github.com`), once a day: a check for a newer PlugPortal release. It only shows a
+  notice; it never downloads or installs anything. Turn it off with `PLUGPORTAL_NO_UPDATE_CHECK=1` in `.env`.
 - **Google Fonts**: the page loads the Inter and JetBrains Mono fonts. Offline it falls back to system fonts.
 
 ### API keys
@@ -98,7 +96,7 @@ risk before you send.
 
 ## Your Schwab app
 
-Edge Trader uses your own Schwab developer app. You set it up once (Schwabdev's
+PlugPortal uses your own Schwab developer app. You set it up once (Schwabdev's
 [setup guide](https://tylerebowers.github.io/Schwabdev/?source=pages%2Fsetupguide.html) covers the same
 steps with a video):
 
@@ -141,7 +139,7 @@ cp .env.example .env                                     # then put your App Key
 .venv/bin/python -m companion                            # then open http://127.0.0.1:8770
 ```
 
-Every install starts empty: Edge Trader shows only what your Schwab account reports, and keeps
+Every install starts empty: PlugPortal shows only what your Schwab account reports, and keeps
 nothing from anyone else.
 
 ## Updating to a new release
@@ -163,17 +161,17 @@ folder across, run `setup.bat` once, then `launch.bat`.
 | `SCHWAB_TOKENS_DB` | Where Schwabdev keeps the tokens. Default `~/.schwabdev/tokens.db`. |
 | `SCHWAB_ENV_FILE` | Read the keys from another app's `.env`, to share one Schwab sign-in between apps. |
 | `COMPANION_PORT` | The local port. Default `8770`. |
-| `EDGE_TRADER_NO_UPDATE_CHECK` | `1` turns off the daily check for a newer release. |
+| `PLUGPORTAL_NO_UPDATE_CHECK` | `1` turns off the daily check for a newer release. |
 
 ## Good to know
 
-- **Futures:** Schwab's API reports futures fills but not futures positions or orders, so Edge Trader
+- **Futures:** Schwab's API reports futures fills but not futures positions or orders, so PlugPortal
   shows futures realized P&L only and cannot trade futures.
 - **Options:** shown and manageable (close, cancel, stops, partials, targets by price); the New trade
   ticket and trailing stops are for stocks.
-- **One stream per Schwab user:** Edge Trader polls (REST) and never opens Schwab's streamer, so it
+- **One stream per Schwab user:** PlugPortal polls (REST) and never opens Schwab's streamer, so it
   works alongside thinkorswim and other tools. It keeps its own requests well under Schwab's limits.
-- **Schwab cancels a symbol's working orders when a new order for it is entered.** Edge Trader is built
+- **Schwab cancels a symbol's working orders when a new order for it is entered.** PlugPortal is built
   around that: partials, target changes and trails send one new bracket for the remaining shares.
 - **Planned risk is not maximum loss:** a stop becomes a market order when it triggers and can fill
   past its price on a gap or a halt.
@@ -188,13 +186,12 @@ Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) co
 the safety rules every change must keep. Please report security problems privately, as described in
 [SECURITY.md](SECURITY.md), not in a public issue.
 
-## Who made this
+## Credits
 
-A day trader who wanted one-click, defined-risk brackets and fast trade management on Schwab, next to
-his charts. Built by describing the problems to Claude Code.
-
-- YouTube: [@tapetoedge](https://www.youtube.com/@tapetoedge)
-- X: [@tapetoedge](https://x.com/tapetoedge)
+PlugPortal is a renamed replica of **[Edge Trader for Schwab](https://github.com/simonro/edge-trader-for-schwab)**
+v1.1.0, created by Tape to Edge ([YouTube](https://www.youtube.com/@tapetoedge), [X](https://x.com/tapetoedge))
+and released under the MIT licence. The original copyright notice is kept in [LICENSE](LICENSE), as the
+licence requires. PlugPortal is not made or endorsed by the original author.
 
 Educational software, not financial advice. Not affiliated with Charles Schwab. No affiliate
 relationship with anything shown here. You are responsible for your own trading decisions and every
@@ -202,4 +199,4 @@ order you send, and the software comes with no warranty.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Schwabdev is MIT licensed by Tyler Bowers.
+MIT. See [LICENSE](LICENSE) (original copyright Tape to Edge). Schwabdev is MIT licensed by Tyler Bowers.

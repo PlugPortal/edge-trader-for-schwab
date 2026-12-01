@@ -86,7 +86,7 @@ class ReadOnlyClient:
 
     def __getattr__(self, name):
         if name not in self._allowed:
-            raise PermissionError(f"Edge Trader for Schwab: {name} is not allowed on this client")
+            raise PermissionError(f"PlugPortal for Schwab: {name} is not allowed on this client")
         return getattr(self._inner, name)
 
     def __setattr__(self, name, value):
@@ -103,7 +103,7 @@ def make_client(allowed: frozenset[str] = _ALLOWED) -> ReadOnlyClient:
     if left is None or left < SAFETY_HOURS:
         raise AuthExpired(
             "Schwab login expired or expiring. Run login.bat (python -m companion.login), "
-            "then restart Edge Trader.")
+            "then restart PlugPortal.")
     import schwabdev
 
     def _no_prompt(*_a, **_k):

@@ -2,7 +2,7 @@
 
 It asks https://api.github.com/repos/<repo>/releases/latest (nothing is sent but GitHub's own
 defaults), caches the answer for a day in data/update_check.json, gives up after 3 seconds, and is
-silent on any error or when offline. Turn it off with EDGE_TRADER_NO_UPDATE_CHECK=1.
+silent on any error or when offline. Turn it off with PLUGPORTAL_NO_UPDATE_CHECK=1.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from . import __version__
 
-REPO = "simonro/edge-trader-for-schwab"
+REPO = "PlugPortal/edge-trader-for-schwab"
 URL = f"https://api.github.com/repos/{REPO}/releases/latest"
 CACHE = Path(__file__).resolve().parent.parent / "data" / "update_check.json"
 DAY = 86400
@@ -40,7 +40,7 @@ def _fetch(timeout: float = 3.0) -> dict | None:
 
 def check(now: float | None = None, cache: Path = CACHE, fetch=_fetch, current: str = __version__) -> dict | None:
     """{"version", "url", "current"} when a newer release exists, else None. Never raises."""
-    if os.environ.get("EDGE_TRADER_NO_UPDATE_CHECK") == "1":
+    if os.environ.get("PLUGPORTAL_NO_UPDATE_CHECK") == "1":
         return None
     now = time.time() if now is None else now
     try:

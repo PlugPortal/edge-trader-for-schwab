@@ -1,9 +1,9 @@
 @echo off
 setlocal
-title Edge Trader for Schwab Setup
+title PlugPortal for Schwab Setup
 cd /d "%~dp0"
 
-echo Edge Trader for Schwab setup
+echo PlugPortal for Schwab setup
 echo.
 
 where python >nul 2>nul
@@ -43,7 +43,7 @@ echo Setup finished. Next:
 echo   1. Put your Schwab App Key and Secret in .env  (see README, "Your Schwab app")
 echo   2. Run login.bat to sign in to Schwab
 echo   3. Run launch.bat, then use http://127.0.0.1:8770
-echo Every install starts empty: Edge Trader only shows what your Schwab account reports.
+echo Every install starts empty: PlugPortal only shows what your Schwab account reports.
 echo.
 pause
 exit /b 0

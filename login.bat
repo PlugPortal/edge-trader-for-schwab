@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Edge Trader for Schwab: sign in
+title PlugPortal for Schwab: sign in
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
     echo Run setup.bat first.

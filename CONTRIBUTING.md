@@ -1,4 +1,4 @@
-# Contributing to Edge Trader for Schwab
+# Contributing to PlugPortal for Schwab
 
 Thanks for helping. Bug reports, fixes and features are all welcome. This page covers how to set up,
 what to test, and what a pull request needs before it can be merged.
@@ -87,5 +87,5 @@ User-facing text is plain and specific: say what happened and what to do next.
 
 ## Questions
 
-Ask in [Discussions](https://github.com/simonro/edge-trader-for-schwab/discussions). Never paste real
+Ask in [Discussions](https://github.com/PlugPortal/edge-trader-for-schwab/discussions). Never paste real
 account details.

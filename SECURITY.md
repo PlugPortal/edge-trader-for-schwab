@@ -18,7 +18,7 @@ impact, and the files involved. Please do not disclose it publicly until a fix i
 
 ## What is sensitive here
 
-Edge Trader can **place, change and cancel real orders** in a brokerage account, so these matter most:
+PlugPortal can **place, change and cancel real orders** in a brokerage account, so these matter most:
 
 - anything that could send an order without the user's click, send it twice, or send the wrong
   symbol, side or size;

@@ -1,4 +1,4 @@
-"""Sign in to Schwab and check that Edge Trader can read your account.
+"""Sign in to Schwab and check that PlugPortal can read your account.
 
     python -m companion.login            (or login.bat)
     python -m companion.login --reauth   (force a brand new sign-in)
@@ -20,7 +20,7 @@ from . import schwab
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Schwab sign-in for Edge Trader")
+    ap = argparse.ArgumentParser(description="Schwab sign-in for PlugPortal")
     ap.add_argument("--reauth", action="store_true", help="force a new sign-in even if the token is still valid")
     args = ap.parse_args()
 
@@ -31,7 +31,7 @@ def main() -> None:
         sys.exit("SCHWAB_APP_KEY and SCHWAB_APP_SECRET are missing. Copy .env.example to .env and fill them in "
                  "(Schwab developer portal, your app's App Key and Secret).")
 
-    print("\nEdge Trader for Schwab: sign in")
+    print("\nPlugPortal for Schwab: sign in")
     print(f"  app key      : {key[:4]}...{key[-4:]}")
     print(f"  callback url : {cb}")
     print(f"  token file   : {schwab.TOKENS_DB}")
@@ -64,7 +64,7 @@ def main() -> None:
         n = len(r.json() or [])
         print(f"  [ OK ] linked accounts: {n}")
         if n != 1:
-            print("         Edge Trader uses one account. With several linked accounts it trades only the first "
+            print("         PlugPortal uses one account. With several linked accounts it trades only the first "
                   "one the dashboard shows.")
     except Exception as exc:
         ok = False
@@ -80,7 +80,7 @@ def main() -> None:
 
     print()
     if ok:
-        print("  Ready. Start Edge Trader with launch.bat.")
+        print("  Ready. Start PlugPortal with launch.bat.")
         print("  Before your first order: in the Schwab developer portal, open your app (Modify App) and check")
         print("  its Order Limit is above 0. With 0, every order is refused with HTTP 429.")
     else:
