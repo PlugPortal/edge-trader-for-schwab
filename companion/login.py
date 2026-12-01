@@ -60,6 +60,11 @@ def main() -> None:
     ok = True
     try:
         r = client.linked_accounts()
+        if r.status_code != 200:
+            print(f"  [FAIL] linked accounts: HTTP {r.status_code}, Schwab says: {(r.text or '').strip()[:300]}")
+            if r.status_code == 401:
+                print("         Quotes can work while accounts fail. Sign in again with --reauth and tick your")
+                print("         account on Schwab's account screen, and check thinkorswim is enabled on it.")
         r.raise_for_status()
         n = len(r.json() or [])
         print(f"  [ OK ] linked accounts: {n}")
@@ -68,7 +73,8 @@ def main() -> None:
                   "one the dashboard shows.")
     except Exception as exc:
         ok = False
-        print(f"  [FAIL] linked accounts: {exc}")
+        if not getattr(getattr(exc, "response", None), "status_code", None):
+            print(f"  [FAIL] linked accounts: {exc}")
     try:
         r = client.quotes(symbols=["SPY"], fields="quote")
         r.raise_for_status()
